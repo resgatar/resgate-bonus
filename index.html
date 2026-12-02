@@ -11,29 +11,31 @@
     p { font-size: 15px; color: #ccc; line-height: 1.5; }
     button { background: #fe2c55; color: #fff; border: none; padding: 16px 24px; font-size: 16px; font-weight: bold; border-radius: 10px; width: 100%; cursor: pointer; margin-top: 15px; }
     #aviso { display: none; color: #25f4ee; font-weight: bold; margin-top: 15px; font-size: 15px; }
-    .passos { text-align: left; background: #292929; padding: 15px; border-radius: 10px; margin-top: 20px; font-size: 14px; line-height: 1.5; }
+    .passos { text-align: left; background: #292929; padding: 15px; border-radius: 10px; margin-top: 20px; font-size: 14px; line-height: 1.6; }
+    .pronto { margin-top: 12px; font-weight: bold; color: #25f4ee; }
   </style>
 </head>
 <body>
   <div class="box">
-    <h2>Passo a Passo</h2>
-    <p>Para resgatar os 143 sem erro, copie o link abaixo e abra no Google Chrome.</p>
+    <h2>Passo a Passo para o Bônus</h2>
+    <p>Para resgatar os R$143 do TikTok Lite sem erro, copie o link abaixo e abra no Google Chrome.</p>
     
     <button onclick="copiarLink()">COPIAR LINK</button>
     <div id="aviso">✅ Link copiado! Agora abra o Google Chrome e cole na barra de pesquisa.</div>
 
     <div class="passos">
       <strong>Como fazer:</strong><br><br>
-      1. Toque no botão vermelho acima.<br>
-      2. Feche o Instagram e abra o <strong>Google Chrome</strong>.<br>
-      3. Cole o link na barra de pesquisa e baixe o aplicativo.<br>
-      4. Caso não abra a página do bônus de primeira, volte no <strong>Google Chrome</strong> novamente e aperte em <strong>“entrar agora”</strong>.
+      1. Cola o link no Google<br>
+      2. Instala o TikTok Lite na Play Store<br>
+      3. Entra ou crie uma conta nova<br>
+      4. Volta no link e aperta em <strong>"entrar agora"</strong> para ir para página do evento e resgatar os R$143
+      <div class="pronto">Pronto! ✨</div>
     </div>
   </div>
 
   <script>
     function copiarLink() {
-      var link = "https://www.tiktok.com/d/4/ZS95Rjowt74TJ-F2vmf/";
+      var link = "COLE_SEU_LINK_AQUI";
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(link).then(mostrarAviso);
       } else {
