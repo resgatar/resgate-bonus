@@ -5,52 +5,134 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Resgatar Bônus</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #121212; color: #fff; text-align: center; padding: 30px 20px; }
-    .box { max-width: 400px; margin: auto; background: #1e1e1e; padding: 25px; border-radius: 15px; }
-    h2 { color: #fe2c55; margin-top: 0; }
-    p { font-size: 15px; color: #ccc; line-height: 1.5; }
-    button { background: #fe2c55; color: #fff; border: none; padding: 16px 24px; font-size: 16px; font-weight: bold; border-radius: 10px; width: 100%; cursor: pointer; margin-top: 15px; }
-    #aviso { display: none; color: #25f4ee; font-weight: bold; margin-top: 15px; font-size: 15px; }
-    .passos { text-align: left; background: #292929; padding: 15px; border-radius: 10px; margin-top: 20px; font-size: 14px; line-height: 1.6; }
-    .pronto { margin-top: 12px; font-weight: bold; color: #25f4ee; }
+    body { 
+      font-family: Arial, sans-serif; 
+      background: #121212; 
+      color: #fff; 
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .box { 
+      width: 100%;
+      max-width: 400px; 
+      background: #1e1e1e; 
+      padding: 25px; 
+      border-radius: 15px; 
+      text-align: center;
+    }
+    p { 
+      font-size: 16px; 
+      color: #eee; 
+      line-height: 1.5; 
+      margin-top: 0;
+      margin-bottom: 18px;
+    }
+    input {
+      width: 100%;
+      padding: 14px;
+      font-size: 14px;
+      background: #292929;
+      color: #25f4ee;
+      border: 1px solid #444;
+      border-radius: 10px;
+      text-align: center;
+      box-sizing: border-box;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    button { 
+      background: #fe2c55; 
+      color: #fff; 
+      border: none; 
+      padding: 18px 24px; 
+      font-size: 16px; 
+      font-weight: bold; 
+      border-radius: 10px; 
+      width: 100%; 
+      cursor: pointer; 
+    }
+    #aviso { 
+      display: none; 
+      color: #25f4ee; 
+      font-weight: bold; 
+      margin-top: 15px; 
+      font-size: 15px; 
+    }
+    #aviso-manual {
+      display: none;
+      color: #ffcc00;
+      font-weight: bold;
+      margin-top: 15px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
   </style>
 </head>
 <body>
   <div class="box">
-    <h2>Passo a Passo</h2>
     <p>Para resgatar os R$143 do TikTok Lite sem erro, copie o link abaixo e abra no Google Chrome.</p>
     
+    <!-- COLE SEU LINK NO ATRIBUTO value ABAIXO -->
+    <input type="text" id="campoLink" value="https://www.tiktok.com/d/4/ZS95FkAjLC5RW-Dw8W1/" readonly onclick="selecionarManual()">
+    
     <button onclick="copiarLink()">COPIAR LINK</button>
+    
     <div id="aviso">✅ Link copiado! Agora abra o Google Chrome e cole na barra de pesquisa.</div>
-
-    <div class="passos">
-      <strong>Como fazer:</strong><br><br>
-      1. Cola o link no Google<br>
-      2. Instala o TikTok Lite na Play Store<br>
-      3. Entra ou crie uma conta nova<br>
-      4. Volta no link e aperta em <strong>"entrar agora"</strong> para ir para página do evento e resgatar os R$143
-      <div class="pronto">Pronto! ✨</div>
-    </div>
+    <div id="aviso-manual">⚠️ O Instagram bloqueou a cópia automática. Toque em <strong>"Copiar"</strong> no menu que apareceu acima do link!</div>
   </div>
 
   <script>
     function copiarLink() {
-      var link = "https://www.tiktok.com/d/4/ZS95FkAjLC5RW-Dw8W1/";
+      var campo = document.getElementById("campoLink");
+      campo.focus();
+      campo.select();
+      campo.setSelectionRange(0, 99999);
+
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(link).then(mostrarAviso);
+        navigator.clipboard.writeText(campo.value).then(function() {
+          mostrarSucesso();
+        }).catch(function() {
+          tentarMetodoAntigo(campo);
+        });
       } else {
-        var input = document.createElement("textarea");
-        input.value = link;
-        document.body.appendChild(input);
-        input.select();
-        document.execCommand("copy");
-        document.body.removeChild(input);
-        mostrarAviso();
+        tentarMetodoAntigo(campo);
       }
     }
-    function mostrarAviso() {
+
+    function tentarMetodoAntigo(campo) {
+      try {        var copiou = document.execCommand("copy");
+        if (copiou) {
+          mostrarSucesso();
+        } else {
+          mostrarFallback();
+        }
+      } catch (err) {
+        mostrarFallback();
+      }
+    }
+
+    function selecionarManual() {
+      var campo = document.getElementById("campoLink");
+      campo.focus();
+      campo.select();
+      campo.setSelectionRange(0, 99999);
+    }
+
+    function mostrarSucesso() {
+      document.getElementById("aviso-manual").style.display = "none";
       document.getElementById("aviso").style.display = "block";
+    }
+
+    function mostrarFallback() {
+      document.getElementById("aviso").style.display = "none";
+      document.getElementById("aviso-manual").style.display = "block";
     }
   </script>
 </body>
 </html>
+
